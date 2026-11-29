@@ -13,12 +13,12 @@
       ]
     },
     {
-      "name": "Ticket Master - Real API (USB device)",
+      "name": "Ticket Master - Real API (Railway)",
       "request": "launch",
       "type": "dart",
       "program": "lib/main.dart",
       "args": [
-        "--dart-define=API_BASE_URL=http://localhost:8082",
+        "--dart-define=API_BASE_URL=https://ticket-master-server-production.up.railway.app",
         "--dart-define=USE_FAKE_AUTH=false",
         "--dart-define=USE_FAKE_PAYMENT=false",
         "--dart-define=USE_FAKE_TICKETS=false",
@@ -27,12 +27,12 @@
       ]
     },
     {
-      "name": "Ticket Master - Mock payment API (USB device)",
+      "name": "Ticket Master - Mock payment API (Railway)",
       "request": "launch",
       "type": "dart",
       "program": "lib/main.dart",
       "args": [
-        "--dart-define=API_BASE_URL=http://localhost:8082",
+        "--dart-define=API_BASE_URL=https://ticket-master-server-production.up.railway.app",
         "--dart-define=USE_FAKE_AUTH=false",
         "--dart-define=USE_FAKE_PAYMENT=true",
         "--dart-define=USE_FAKE_TICKETS=false",
@@ -41,12 +41,12 @@
       ]
     },
     {
-      "name": "Ticket Master - Real API (Android emulator)",
+      "name": "Ticket Master - Real API (Railway, Android emulator)",
       "request": "launch",
       "type": "dart",
       "program": "lib/main.dart",
       "args": [
-        "--dart-define=API_BASE_URL=http://10.0.2.2:8080",
+        "--dart-define=API_BASE_URL=https://ticket-master-server-production.up.railway.app",
         "--dart-define=USE_FAKE_AUTH=false",
         "--dart-define=USE_FAKE_PAYMENT=false",
         "--dart-define=USE_FAKE_TICKETS=false",

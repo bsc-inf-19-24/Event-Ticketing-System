@@ -210,11 +210,14 @@ void main() {
         },
       },
       authenticatedUserId: 'customer-1',
-      imageBaseUrl: 'http://localhost:8082',
+      imageBaseUrl: 'https://ticket-master-server-production.up.railway.app',
     );
     expect(ticket.qrPayload, qr);
     expect(ticket.source, 'server');
-    expect(ticket.imagePath, 'http://localhost:8082/uploads/festival.jpg');
+    expect(
+      ticket.imagePath,
+      'https://ticket-master-server-production.up.railway.app/uploads/festival.jpg',
+    );
   });
 
   test('ticket images map banner paths from the event record', () {
@@ -228,12 +231,12 @@ void main() {
         },
       },
       authenticatedUserId: 'customer-1',
-      imageBaseUrl: 'http://localhost:8082',
+      imageBaseUrl: 'https://ticket-master-server-production.up.railway.app',
     );
 
     expect(
       ticket.imagePath,
-      'http://localhost:8082/uploads/festival-banner.jpg',
+      'https://ticket-master-server-production.up.railway.app/uploads/festival-banner.jpg',
     );
   });
 }

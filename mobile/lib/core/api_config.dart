@@ -5,7 +5,7 @@ import '../utils/server_image_url.dart';
 class ApiConfig {
   static const _defaultBaseUrl = String.fromEnvironment(
     'API_BASE_URL',
-    defaultValue: 'http://10.0.2.2:8080',
+    defaultValue: 'https://ticket-master-server-production.up.railway.app',
   );
   static const _configuredBaseUrl = String.fromEnvironment('API_BASE_URL');
   static const _baseUrlKey = 'api_base_url';

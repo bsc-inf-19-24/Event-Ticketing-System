@@ -177,15 +177,18 @@ void main() {
     'resolves relative and localhost images with the configured API host',
     () {
       expect(
-        resolveServerImageUrl('/uploads/event.jpg', 'http://localhost:8082'),
-        'http://localhost:8082/uploads/event.jpg',
+        resolveServerImageUrl(
+          '/uploads/event.jpg',
+          'https://ticket-master-server-production.up.railway.app/',
+        ),
+        'https://ticket-master-server-production.up.railway.app/uploads/event.jpg',
       );
       expect(
         resolveServerImageUrl(
           'http://localhost:8080/uploads/event.jpg',
-          'http://localhost:8082',
+          'https://ticket-master-server-production.up.railway.app',
         ),
-        'http://localhost:8082/uploads/event.jpg',
+        'https://ticket-master-server-production.up.railway.app/uploads/event.jpg',
       );
     },
   );

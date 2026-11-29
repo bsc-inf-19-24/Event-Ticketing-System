@@ -22,11 +22,17 @@ void main() {
 
     await tester.tap(find.text('Server connection').first);
     await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField), 'http://10.0.2.2:8080');
+    await tester.enterText(
+      find.byType(TextField),
+      'https://ticket-master-server-production.up.railway.app',
+    );
     await tester.tap(find.widgetWithText(FilledButton, 'Save'));
     await tester.pumpAndSettle();
 
-    expect(ApiConfig.baseUrl, 'http://10.0.2.2:8080');
+    expect(
+      ApiConfig.baseUrl,
+      'https://ticket-master-server-production.up.railway.app',
+    );
     expect(find.text('Server URL saved.'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
@@ -51,7 +57,8 @@ void main() {
         ApiConfig.baseUrl,
         const String.fromEnvironment(
           'API_BASE_URL',
-          defaultValue: 'http://10.0.2.2:8080',
+          defaultValue:
+              'https://ticket-master-server-production.up.railway.app',
         ),
       );
     },

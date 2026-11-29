@@ -25,8 +25,9 @@ reopened. Tickets saved by earlier versions in local preferences are imported
 into SQLite the first time the database is opened.
 ## Server connection and authentication
 
-The app connects to `http://10.0.2.2:8080` by default (the Android emulator's
-host-machine address). Override it with `--dart-define=API_BASE_URL=https://...`
+The app connects to
+`https://ticket-master-server-production.up.railway.app` by default. Override
+it for another deployment with `--dart-define=API_BASE_URL=https://<backend-origin>`
 or change it in **Profile > Settings > Server connection**. Enter the server
 origin without an `/api` suffix. Requests time out after 15 seconds and report a
 retryable connection message when the server cannot be reached.
@@ -93,25 +94,12 @@ secret in the Flutter app.
 
 ## Orders, payments, and offline tickets
 
-The demo launch profile uses server events and fake payments. To test against
-the Docker backend, start the container and select **Ticket Master - Real API
-(USB device)** from `.vscode/launch.json`. For a USB-connected Android device,
-first run:
-
-```sh
-adb reverse tcp:8082 tcp:8082
-```
-
-The USB-device launch profile and app server setting use
-`http://localhost:8082`. The API is published on host port `8082` so the
-physical device reaches the API service instead of the other service using
-port `8080`.
-
-The emulator profile uses `http://10.0.2.2:8080`; that address is not for a
-physical Android device. The real profile disables fake authentication,
-payments, and tickets. It also disables demo payment confirmation and local
-ticket fallback. For command-line use, pass the same `--dart-define` values from
-the profile and set `API_BASE_URL` to the reachable backend origin.
+The demo launch profile uses server events and fake payments. For the deployed
+backend, select **Ticket Master - Real API (Railway)** from
+`.vscode/launch.json`. The real profile disables fake authentication, payments,
+and tickets. It also disables demo payment confirmation and local ticket
+fallback. For command-line use, pass the same `--dart-define` values from the
+profile and set `API_BASE_URL` to the backend origin.
 
 The known order routes are `POST /api/orders`, `GET /api/orders/my`, and
 `GET /api/orders/{id}`. The app submits event ID, ticket-type ID, and quantity,
