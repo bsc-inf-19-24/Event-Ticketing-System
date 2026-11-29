@@ -2,7 +2,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../core/api_config.dart';
-import '../utils/server_image_url.dart';
 
 class EventImage extends StatelessWidget {
   static final Set<String> _loggedFailures = {};
@@ -25,7 +24,7 @@ class EventImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final resolvedPath = resolveServerImageUrl(imagePath, ApiConfig.baseUrl);
+    final resolvedPath = ApiConfig.imageUrl(imagePath);
     final uri = Uri.tryParse(resolvedPath);
     final remote =
         uri != null && (uri.scheme == 'http' || uri.scheme == 'https');
@@ -53,7 +52,7 @@ class EventImage extends StatelessWidget {
             alignment: Alignment.center,
             errorBuilder: (context, error, stackTrace) {
               if (kDebugMode && _loggedFailures.add(resolvedPath)) {
-                debugPrint('Image failed to load: ${_safeUrl(resolvedPath)}');
+                debugPrint('Image failed to load.');
               }
               return SizedBox(
                 width: width,
@@ -80,23 +79,5 @@ class EventImage extends StatelessWidget {
             errorBuilder: (context, error, stackTrace) => fallback,
           );
     return image;
-  }
-
-  String _safeUrl(String value) {
-    final uri = Uri.tryParse(value);
-    if (uri == null) return value;
-    final query = Map<String, String>.from(uri.queryParameters)
-      ..removeWhere(
-        (key, _) => const {
-          'token',
-          'access_token',
-          'refresh_token',
-          'password',
-          'authorization',
-        }.contains(key.toLowerCase()),
-      );
-    return uri
-        .replace(queryParameters: query.isEmpty ? null : query)
-        .toString();
   }
 }

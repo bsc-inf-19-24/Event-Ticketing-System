@@ -49,9 +49,8 @@ class TicketRepository {
   }
 
   static TicketApi? _configuredApi() {
-    const baseUrl = String.fromEnvironment('API_BASE_URL');
-    if (baseUrl.isEmpty) return null;
-    return TicketApi(apiClient: ApiClient(baseUrl: baseUrl));
+    if (!ApiConfig.hasConfiguredBaseUrl) return null;
+    return TicketApi(apiClient: ApiClient.instance);
   }
 
   Future<TicketListResult> load({

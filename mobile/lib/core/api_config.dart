@@ -1,15 +1,22 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../utils/server_image_url.dart';
+
 class ApiConfig {
-  static const _configuredBaseUrl = String.fromEnvironment('API_BASE_URL');
   static const _defaultBaseUrl = String.fromEnvironment(
     'API_BASE_URL',
     defaultValue: 'http://10.0.2.2:8080',
   );
+  static const _configuredBaseUrl = String.fromEnvironment('API_BASE_URL');
   static const _baseUrlKey = 'api_base_url';
   static String _baseUrl = _defaultBaseUrl;
+  static bool _hasStoredBaseUrl = false;
 
   static String get baseUrl => _baseUrl;
+  static bool get hasConfiguredBaseUrl =>
+      _configuredBaseUrl.isNotEmpty || _hasStoredBaseUrl;
+  static String imageUrl(String imagePath) =>
+      resolveServerImageUrl(imagePath, baseUrl);
 
   static const useFakeAuth = bool.fromEnvironment(
     'USE_FAKE_AUTH',
@@ -23,9 +30,9 @@ class ApiConfig {
 
   static Future<void> load() async {
     final preferences = await SharedPreferences.getInstance();
-    _baseUrl = _configuredBaseUrl.isNotEmpty
-        ? _defaultBaseUrl
-        : preferences.getString(_baseUrlKey) ?? _defaultBaseUrl;
+    final storedBaseUrl = preferences.getString(_baseUrlKey);
+    _hasStoredBaseUrl = storedBaseUrl != null;
+    _baseUrl = storedBaseUrl ?? _defaultBaseUrl;
   }
 
   static Future<void> setBaseUrl(String value) async {
@@ -45,12 +52,14 @@ class ApiConfig {
 
     final preferences = await SharedPreferences.getInstance();
     await preferences.setString(_baseUrlKey, normalized);
+    _hasStoredBaseUrl = true;
     _baseUrl = normalized;
   }
 
   static Future<void> resetBaseUrl() async {
     final preferences = await SharedPreferences.getInstance();
     await preferences.remove(_baseUrlKey);
+    _hasStoredBaseUrl = false;
     _baseUrl = _defaultBaseUrl;
   }
 }

@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../core/api_config.dart';
 import '../features/auth/data/presentation/provider/auth_provider.dart';
+import '../widgets/server_address_dialog.dart';
 import 'privacy_policy_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
@@ -185,7 +186,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Future<void> _showServerSettingsDialog() async {
     final saved = await showDialog<bool>(
       context: context,
-      builder: (_) => _ServerConnectionDialog(initialUrl: ApiConfig.baseUrl),
+      builder: (_) => ServerAddressDialog(initialUrl: ApiConfig.baseUrl),
     );
     if (!mounted) return;
     setState(() {});
@@ -346,88 +347,4 @@ class _SettingsScreenState extends State<SettingsScreen> {
       },
     );
   }
-}
-
-class _ServerConnectionDialog extends StatefulWidget {
-  const _ServerConnectionDialog({required this.initialUrl});
-
-  final String initialUrl;
-
-  @override
-  State<_ServerConnectionDialog> createState() =>
-      _ServerConnectionDialogState();
-}
-
-class _ServerConnectionDialogState extends State<_ServerConnectionDialog> {
-  late final TextEditingController _controller;
-  String? _errorMessage;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = TextEditingController(text: widget.initialUrl);
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  Future<void> _resetToDefault() async {
-    try {
-      await ApiConfig.resetBaseUrl();
-      if (!mounted) return;
-      _controller.text = ApiConfig.baseUrl;
-      setState(() => _errorMessage = null);
-    } on Exception catch (error) {
-      if (mounted) setState(() => _errorMessage = error.toString());
-    }
-  }
-
-  Future<void> _save() async {
-    try {
-      await ApiConfig.setBaseUrl(_controller.text);
-      if (mounted) Navigator.of(context).pop(true);
-    } on Exception catch (error) {
-      if (mounted) {
-        setState(
-          () => _errorMessage = error.toString().replaceFirst(
-            'FormatException: ',
-            '',
-          ),
-        );
-      }
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) => AlertDialog(
-    title: const Text('Server connection'),
-    content: Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const Text('Enter the server base URL without an /api suffix.'),
-        const SizedBox(height: 12),
-        TextField(
-          controller: _controller,
-          keyboardType: TextInputType.url,
-          decoration: InputDecoration(
-            labelText: 'Server URL',
-            hintText: 'https://example.com',
-            errorText: _errorMessage,
-          ),
-        ),
-      ],
-    ),
-    actions: [
-      TextButton(onPressed: _resetToDefault, child: const Text('Use default')),
-      TextButton(
-        onPressed: () => Navigator.of(context).pop(false),
-        child: const Text('Cancel'),
-      ),
-      FilledButton(onPressed: _save, child: const Text('Save')),
-    ],
-  );
 }

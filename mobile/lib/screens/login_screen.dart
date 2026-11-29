@@ -3,6 +3,8 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
 import 'package:mobile/features/auth/data/presentation/provider/auth_provider.dart';
 
+import '../core/api_config.dart';
+import '../widgets/server_address_dialog.dart';
 import 'auth_common.dart';
 import 'forgot_password_screen.dart';
 import 'signup_screen.dart';
@@ -89,6 +91,13 @@ class _LoginScreenState extends State<LoginScreen> {
     if (ok == true && mounted) Navigator.of(context).pop(true);
   }
 
+  Future<void> _showServerAddressDialog() async {
+    await showDialog<bool>(
+      context: context,
+      builder: (_) => ServerAddressDialog(initialUrl: ApiConfig.baseUrl),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -106,7 +115,10 @@ class _LoginScreenState extends State<LoginScreen> {
                     return Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        const AuthLogo(),
+                        GestureDetector(
+                          onLongPress: _showServerAddressDialog,
+                          child: const AuthLogo(),
+                        ),
                         const SizedBox(height: 36),
                         const AuthHeading(
                           title: 'Welcome back',
